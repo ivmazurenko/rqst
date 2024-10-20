@@ -10,6 +10,6 @@
         <vm:RequestDetailsViewModel/>
     </Design.DataContext>
     
-    <TextBlock Text="{Binding Greeting}" HorizontalAlignment="Center" VerticalAlignment="Center"/>             
+    <TextBox Text="{Binding Text}"  Height="100" AcceptsReturn="True" TextWrapping="Wrap"/>  
 
 </UserControl>

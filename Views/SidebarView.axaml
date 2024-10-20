@@ -12,7 +12,7 @@
     </Design.DataContext>
 
     <ScrollViewer Grid.Row="1">
-        <ListBox ItemsSource="{Binding RequestListItems}">
+        <ListBox ItemsSource="{Binding RequestListItems}" SelectionChanged="OnRequestItemSelected">
             <ListBox.ItemTemplate>
                 <DataTemplate DataType="vm:RequestListItemViewModel">
                     <local:RequestListItemView />                     

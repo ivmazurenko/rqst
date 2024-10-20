@@ -1,3 +1,4 @@
+using kitten.Models;
 using kitten.ViewModels;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -9,7 +10,10 @@ public static class ServiceCollectionExtensions
     {
         collection
             .AddSingleton<IRequestRepository, RequestRepository>()
+            .AddSingleton<ISelectedRequestContext, SelectedRequestContext>()
             .AddSingleton<MainWindowViewModel>()
+            .AddSingleton<RequestDetailsViewModel>()
+            .AddSingleton<RequestListItemViewModelFactory>()
             .AddSingleton<SidebarViewModel>();
     }
 }

@@ -2,12 +2,13 @@
 
 public partial class MainWindowViewModel : ViewModelBase
 {
-    public MainWindowViewModel(SidebarViewModel sidebarViewModel)
+    public MainWindowViewModel(SidebarViewModel sidebarViewModel, RequestDetailsViewModel requestDetailsViewModel)
     {
         SidebarViewModel = sidebarViewModel;
+        RequestDetailsViewModel = requestDetailsViewModel;
     }
 
     public SidebarViewModel SidebarViewModel { get; set; }
 
-    public RequestDetailsViewModel RequestDetailsViewModel { get; set; } = new RequestDetailsViewModel();
+    public RequestDetailsViewModel RequestDetailsViewModel { get; set; }
 }

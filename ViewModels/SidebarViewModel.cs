@@ -6,21 +6,21 @@ namespace kitten.ViewModels;
 public class SidebarViewModel : ViewModelBase
 {
     private readonly IRequestRepository _requestRepository;
+    RequestListItemViewModelFactory _requestListItemViewModelFactory;
 
-    public SidebarViewModel(IRequestRepository requestRepository)
+    public SidebarViewModel(IRequestRepository requestRepository, RequestListItemViewModelFactory requestListItemViewModelFactory)
     {
         _requestRepository = requestRepository;
-        RequestListItems = new ObservableCollection<RequestListItemViewModel>();
-
-        _requestRepository.Requsts.CollectionChanged += OnRequestsCollectionChanged;
+        _requestListItemViewModelFactory = requestListItemViewModelFactory;
+        _requestRepository.Requsts.CollectionChanged += OnRequestsCollectionChanged; // todo unsubscribes
 
         foreach (var request in _requestRepository.Requsts)
         {
-            RequestListItems.Add(new RequestListItemViewModel(request));
+            RequestListItems.Add(_requestListItemViewModelFactory.Create(request));
         }
     }
 
-    public ObservableCollection<RequestListItemViewModel> RequestListItems { get; }
+    public ObservableCollection<RequestListItemViewModel> RequestListItems { get; } = new ObservableCollection<RequestListItemViewModel>();
 
     private void OnRequestsCollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)
     {
@@ -28,7 +28,7 @@ public class SidebarViewModel : ViewModelBase
         {
             foreach (Request request in e.NewItems)
             {
-                RequestListItems.Add(new RequestListItemViewModel(request));
+                RequestListItems.Add(_requestListItemViewModelFactory.Create(request));
             }
         }
 
