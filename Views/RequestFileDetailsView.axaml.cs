@@ -3,9 +3,9 @@ using Avalonia.Markup.Xaml;
 
 namespace kitten.Views;
 
-public partial class RequestDetailsView : UserControl
+public partial class RequestFileDetailsView : UserControl
 {
-    public RequestDetailsView()
+    public RequestFileDetailsView()
     {
         AvaloniaXamlLoader.Load(this);
     }
