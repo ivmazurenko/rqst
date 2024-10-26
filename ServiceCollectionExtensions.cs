@@ -12,9 +12,8 @@ public static class ServiceCollectionExtensions
             .AddSingleton<IRequestRepository, RequestRepository>()
             .AddSingleton<ISelectedRequestContext, SelectedRequestContext>()
             .AddSingleton<MainWindowViewModel>()
-            .AddSingleton<RequestDetailsViewModel>()
+            .AddSingleton<RequestFileDetailsViewModel>()
             .AddSingleton<RequestListItemViewModelFactory>()
             .AddSingleton<SidebarViewModel>();
     }
 }
-

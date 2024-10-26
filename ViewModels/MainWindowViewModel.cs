@@ -1,14 +1,15 @@
 ﻿namespace kitten.ViewModels;
 
-public partial class MainWindowViewModel : ViewModelBase
+public class MainWindowViewModel : ViewModelBase
 {
-    public MainWindowViewModel(SidebarViewModel sidebarViewModel, RequestDetailsViewModel requestDetailsViewModel)
+    public MainWindowViewModel(SidebarViewModel sidebarViewModel,
+        RequestFileDetailsViewModel requestFileDetailsViewModel)
     {
         SidebarViewModel = sidebarViewModel;
-        RequestDetailsViewModel = requestDetailsViewModel;
+        RequestFileDetailsViewModel = requestFileDetailsViewModel;
     }
 
     public SidebarViewModel SidebarViewModel { get; set; }
 
-    public RequestDetailsViewModel RequestDetailsViewModel { get; set; }
+    public RequestFileDetailsViewModel RequestFileDetailsViewModel { get; set; }
 }

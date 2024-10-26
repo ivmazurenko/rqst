@@ -1,21 +1,20 @@
 using System;
 
-namespace kitten.Models
+namespace kitten.Models;
+
+public class SelectedRequestContext : ISelectedRequestContext
 {
-    public class SelectedRequestContext : ISelectedRequestContext
+    private Request? _value;
+
+    public Request? Value
     {
-        private Request? _value;
-
-        public Request? Value
+        get => _value;
+        set
         {
-            get => _value;
-            set
-            {
-                _value = value;
-                Changed?.Invoke(value);
-            }
+            _value = value;
+            Changed?.Invoke(value);
         }
-
-        public event Action<Request?>? Changed;
     }
+
+    public event Action<Request?>? Changed;
 }

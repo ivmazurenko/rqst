@@ -6,7 +6,7 @@ namespace kitten.Models;
 
 public class HttpFileParser : IHttpFileParser
 {
-    public  async Task<List<HttpRequest>> ParseHttpFile(string filePath)
+    public async Task<List<HttpRequest>> ParseHttpFile(string filePath)
     {
         var requests = new List<HttpRequest>();
         var lines = await File.ReadAllLinesAsync(filePath);
@@ -21,10 +21,12 @@ public class HttpFileParser : IHttpFileParser
                     requests.Add(currentRequest);
                     currentRequest = new HttpRequest();
                 }
+
                 continue;
             }
 
-            if (line.StartsWith("GET") || line.StartsWith("POST") || line.StartsWith("PUT") || line.StartsWith("DELETE"))
+            if (line.StartsWith("GET") || line.StartsWith("POST") || line.StartsWith("PUT") ||
+                line.StartsWith("DELETE"))
             {
                 if (currentRequest.IsValid())
                 {
@@ -35,7 +37,7 @@ public class HttpFileParser : IHttpFileParser
                 var parts = line.Split(new[] { ' ' }, 3);
                 currentRequest.Method = parts[0];
                 currentRequest.Url = parts[1];
-                if(parts.Length >2)
+                if (parts.Length > 2)
                     currentRequest.Protocol = parts[2];
             }
             else if (currentRequest.Method != null)
@@ -53,14 +55,10 @@ public class HttpFileParser : IHttpFileParser
             }
         }
 
-        if (currentRequest.IsValid())
-        {
-            requests.Add(currentRequest);
-        }
+        if (currentRequest.IsValid()) requests.Add(currentRequest);
 
         return requests;
     }
-
 }
 
 public interface IHttpFileParser

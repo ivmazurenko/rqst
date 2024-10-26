@@ -7,7 +7,7 @@ public class HttpRequest
     public string Method { get; set; }
     public string Url { get; set; }
     public string Protocol { get; set; }
-    public Dictionary<string, string> Headers { get; set; } = new Dictionary<string, string>();
+    public Dictionary<string, string> Headers { get; set; } = new();
     public string Body { get; set; } = string.Empty;
 
     public bool IsValid()
@@ -22,5 +22,5 @@ public enum Meth
     PUT,
     POST,
     DELETE,
-    OPTIONS,
+    OPTIONS
 }

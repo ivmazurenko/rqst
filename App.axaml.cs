@@ -1,6 +1,5 @@
 using Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
-using Avalonia.Data.Core;
 using Avalonia.Data.Core.Plugins;
 using Avalonia.Markup.Xaml;
 using kitten.ViewModels;
@@ -9,7 +8,7 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace kitten;
 
-public partial class App : Application
+public class App : Application
 {
     public override void Initialize()
     {
@@ -33,7 +32,7 @@ public partial class App : Application
 
             desktop.MainWindow = new MainWindow
             {
-                DataContext = mainWindowViewModel,
+                DataContext = mainWindowViewModel
             };
         }
 

@@ -7,20 +7,19 @@ using kitten.Models;
 
 namespace kitten.ViewModels;
 
-public sealed class RequestDetailsViewModel : ViewModelBase, IDisposable
+public sealed class RequestFileDetailsViewModel : ViewModelBase, IDisposable
 {
+    private readonly ISelectedRequestContext _selectedRequestContext;
+    private Request? _request;
+    private string? _text;
 #if DEBUG
-    public RequestDetailsViewModel()
+    public RequestFileDetailsViewModel()
     {
         _text = "SOMETHING";
     }
 #endif
 
-    private readonly ISelectedRequestContext _selectedRequestContext;
-    private Request? _request;
-    private string? _text;
-
-    public RequestDetailsViewModel(ISelectedRequestContext selectedRequestContext)
+    public RequestFileDetailsViewModel(ISelectedRequestContext selectedRequestContext)
     {
         _selectedRequestContext = selectedRequestContext;
         _selectedRequestContext.Changed += OnSelectedRequestContextChanged;
@@ -39,35 +38,20 @@ public sealed class RequestDetailsViewModel : ViewModelBase, IDisposable
                     "PUT" => HttpMethod.Put,
                     "DELETE" => HttpMethod.Delete,
                     "HEAD" => HttpMethod.Head,
-                    _ => throw new NotImplementedException(),
+                    _ => throw new NotImplementedException()
                 };
-                
+
                 var httpRequest = new HttpRequestMessage(meth, request.Url);
 
-                
+
                 var requestResult = await httpClient.SendAsync(httpRequest);
-                
+
                 Console.WriteLine(requestResult.StatusCode);
-                
+
                 var content = await requestResult.Content.ReadAsStreamAsync();
-                
+
                 Console.WriteLine(content);
             }
-
-        });
-    }
-
-    private void OnSelectedRequestContextChanged(Request? request)
-    {
-        Task.Run(async () =>
-        {
-            if (request != null)
-            {
-                var text = await File.ReadAllTextAsync(request.FullPath);
-                Text = text;
-            }
-
-            _request = request;
         });
     }
 
@@ -86,5 +70,19 @@ public sealed class RequestDetailsViewModel : ViewModelBase, IDisposable
     public void Dispose()
     {
         _selectedRequestContext.Changed -= OnSelectedRequestContextChanged;
+    }
+
+    private void OnSelectedRequestContextChanged(Request? request)
+    {
+        Task.Run(async () =>
+        {
+            if (request != null)
+            {
+                var text = await File.ReadAllTextAsync(request.FullPath);
+                Text = text;
+            }
+
+            _request = request;
+        });
     }
 }

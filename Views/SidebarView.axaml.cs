@@ -13,9 +13,6 @@ public partial class SidebarView : UserControl
 
     private void OnRequestItemSelected(object sender, SelectionChangedEventArgs e)
     {
-        if (sender is ListBox listBox && listBox.SelectedItem is ISelect selectedItem)
-        {
-            selectedItem.Select();
-        }
+        if (sender is ListBox listBox && listBox.SelectedItem is ISelect selectedItem) selectedItem.Select();
     }
 }
