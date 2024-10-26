@@ -12,7 +12,7 @@ public sealed class RequestDetailsViewModel : ViewModelBase, IDisposable
 #if DEBUG
     public RequestDetailsViewModel()
     {
-        this._text = "SOMETHING";
+        _text = "SOMETHING";
     }
 #endif
 
@@ -24,9 +24,9 @@ public sealed class RequestDetailsViewModel : ViewModelBase, IDisposable
     {
         _selectedRequestContext = selectedRequestContext;
         _selectedRequestContext.Changed += OnSelectedRequestContextChanged;
-        SendRequestCommand = new CommunityToolkit.Mvvm.Input.AsyncRelayCommand(async () =>
+        SendRequestCommand = new AsyncRelayCommand(async () =>
         {
-            var requests = await new HttpFileParser().ParseHttpFile(this._request!.FullPath);
+            var requests = await new HttpFileParser().ParseHttpFile(_request!.FullPath);
             using var httpClient = new HttpClient();
 
             foreach (var request in requests)
@@ -77,7 +77,7 @@ public sealed class RequestDetailsViewModel : ViewModelBase, IDisposable
         set
         {
             _text = value;
-            OnPropertyChanged(nameof(Text));
+            OnPropertyChanged();
         }
     }
 
