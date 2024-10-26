@@ -7,6 +7,7 @@ namespace kitten.ViewModels;
 
 public sealed class RequestDetailsViewModel : ViewModelBase, IDisposable
 {
+    private readonly IHistoryRepository _historyRepository;
     private string? _method;
     private string? _url;
 #if DEBUG
@@ -16,8 +17,9 @@ public sealed class RequestDetailsViewModel : ViewModelBase, IDisposable
     }
 #endif
 
-    public RequestDetailsViewModel(Request request)
+    public RequestDetailsViewModel(Request request, IHistoryRepository historyRepository)
     {
+        _historyRepository = historyRepository;
         Method = request.Method;
         Url = request.Url;
 
@@ -42,9 +44,9 @@ public sealed class RequestDetailsViewModel : ViewModelBase, IDisposable
 
             Console.WriteLine(requestResult.StatusCode);
 
-            var content = await requestResult.Content.ReadAsStreamAsync();
+            var content = await requestResult.Content.ReadAsStringAsync();
 
-            Console.WriteLine(content);
+            _historyRepository.Raise(new RequestResult { Body = content });
         });
     }
 

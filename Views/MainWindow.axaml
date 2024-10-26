@@ -16,10 +16,12 @@
         <vm:MainWindowViewModel />
     </Design.DataContext>
 
-    <Grid ColumnDefinitions="350, 4, *">
+    <Grid ColumnDefinitions="350, 4, *, 4, 500">
         <local:SidebarView Grid.Column="0" DataContext="{Binding SidebarViewModel}" />
         <GridSplitter Grid.Column="1" Background="White" ResizeDirection="Columns" />
         <local:RequestFileDetailsView Grid.Column="2" DataContext="{Binding RequestFileDetailsViewModel}" />
+        <GridSplitter Grid.Column="3" Background="White" ResizeDirection="Columns" />
+        <local:HistoryView Grid.Column="4" DataContext="{Binding HistoryViewModel}" />
     </Grid>
 
 </Window>

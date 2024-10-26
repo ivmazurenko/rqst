@@ -1,6 +1,8 @@
 using System.Collections.ObjectModel;
 using System.IO;
 
+namespace kitten.Models;
+
 public class RequestRepository : IRequestRepository
 {
     public RequestRepository()

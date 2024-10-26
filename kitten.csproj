@@ -28,5 +28,9 @@
             <DependentUpon>RequestDetailsView.axaml</DependentUpon>
             <SubType>Code</SubType>
         </Compile>
+        <Compile Update="Views\HistoryView.axaml.cs">
+            <DependentUpon>HistoryView.axaml</DependentUpon>
+            <SubType>Code</SubType>
+        </Compile>
     </ItemGroup>
 </Project>

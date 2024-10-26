@@ -16,6 +16,8 @@ public static class ServiceCollectionExtensions
             .AddSingleton<HttpFileViewModelFactory>()
             .AddSingleton<RequestDetailsViewModelFactory>()
             .AddSingleton<IHttpFileParser, HttpFileParser>()
+            .AddSingleton<IHistoryRepository, HistoryRepository>()
+            .AddSingleton<HistoryViewModel>()
             .AddSingleton<SidebarViewModel>();
     }
 }

@@ -1,5 +1,6 @@
 using System.Collections.ObjectModel;
 using System.Collections.Specialized;
+using kitten.Models;
 
 namespace kitten.ViewModels;
 
