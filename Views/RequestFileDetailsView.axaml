@@ -1,6 +1,7 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:kitten.ViewModels"
+             xmlns:local="clr-namespace:kitten.Views"
              x:Class="kitten.Views.RequestFileDetailsView"
              x:DataType="vm:RequestFileDetailsViewModel">
 
@@ -10,8 +11,14 @@
         <vm:RequestFileDetailsViewModel />
     </Design.DataContext>
 
-    <Grid RowDefinitions="32, *">
-        <Button Grid.Row="0" Command="{Binding SendRequestCommand}">Send</Button>
-        <TextBox Grid.Row="1" Text="{Binding Text}" AcceptsReturn="True" TextWrapping="Wrap" />
-    </Grid>
+    <ScrollViewer>
+        <ItemsControl ItemsSource="{Binding RequestDetailsViewModels}">
+            <ItemsControl.ItemTemplate>
+                <DataTemplate DataType="vm:HttpFileViewModel">
+                    <local:RequestDetailsView />
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+    </ScrollViewer>
+
 </UserControl>

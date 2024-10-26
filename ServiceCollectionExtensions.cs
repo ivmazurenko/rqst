@@ -10,10 +10,12 @@ public static class ServiceCollectionExtensions
     {
         collection
             .AddSingleton<IRequestRepository, RequestRepository>()
-            .AddSingleton<ISelectedRequestContext, SelectedRequestContext>()
+            .AddSingleton<ISelectedHttpFileContext, SelectedHttpFileContext>()
             .AddSingleton<MainWindowViewModel>()
             .AddSingleton<RequestFileDetailsViewModel>()
-            .AddSingleton<RequestListItemViewModelFactory>()
+            .AddSingleton<HttpFileViewModelFactory>()
+            .AddSingleton<RequestDetailsViewModelFactory>()
+            .AddSingleton<IHttpFileParser, HttpFileParser>()
             .AddSingleton<SidebarViewModel>();
     }
 }

@@ -5,27 +5,27 @@ namespace kitten.ViewModels;
 
 public class SidebarViewModel : ViewModelBase
 {
+    private readonly HttpFileViewModelFactory _httpFileViewModelFactory;
     private readonly IRequestRepository _requestRepository;
-    private readonly RequestListItemViewModelFactory _requestListItemViewModelFactory;
 
     public SidebarViewModel(IRequestRepository requestRepository,
-        RequestListItemViewModelFactory requestListItemViewModelFactory)
+        HttpFileViewModelFactory httpFileViewModelFactory)
     {
         _requestRepository = requestRepository;
-        _requestListItemViewModelFactory = requestListItemViewModelFactory;
+        _httpFileViewModelFactory = httpFileViewModelFactory;
         _requestRepository.Requsts.CollectionChanged += OnRequestsCollectionChanged; // todo unsubscribes
 
         foreach (var request in _requestRepository.Requsts)
-            RequestListItems.Add(_requestListItemViewModelFactory.Create(request));
+            RequestListItems.Add(_httpFileViewModelFactory.Create(request));
     }
 
-    public ObservableCollection<RequestListItemViewModel> RequestListItems { get; } = new();
+    public ObservableCollection<HttpFileViewModel> RequestListItems { get; } = new();
 
     private void OnRequestsCollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)
     {
         if (e.NewItems != null)
-            foreach (Request request in e.NewItems)
-                RequestListItems.Add(_requestListItemViewModelFactory.Create(request));
+            foreach (HttpFile request in e.NewItems)
+                RequestListItems.Add(_httpFileViewModelFactory.Create(request));
 
         if (e.OldItems != null)
         {

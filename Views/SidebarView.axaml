@@ -14,8 +14,8 @@
     <ScrollViewer>
         <ListBox ItemsSource="{Binding RequestListItems}" SelectionChanged="OnRequestItemSelected">
             <ListBox.ItemTemplate>
-                <DataTemplate DataType="vm:RequestListItemViewModel">
-                    <local:RequestListItemView />
+                <DataTemplate DataType="vm:HttpFileViewModel">
+                    <local:HttpFileView />
                 </DataTemplate>
             </ListBox.ItemTemplate>
         </ListBox>

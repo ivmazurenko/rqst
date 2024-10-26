@@ -1,8 +1,8 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:kitten.ViewModels"
-             x:Class="kitten.Views.RequestListItemView"
-             x:DataType="vm:RequestListItemViewModel">
+             x:Class="kitten.Views.HttpFileView"
+             x:DataType="vm:HttpFileViewModel">
 
     <Design.DataContext>
         <!-- This only sets the DataContext for the previewer in an IDE,

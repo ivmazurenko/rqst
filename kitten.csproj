@@ -22,4 +22,11 @@
         <PackageReference Include="CommunityToolkit.Mvvm" Version="8.2.1"/>
         <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="8.0.1"/>
     </ItemGroup>
+
+    <ItemGroup>
+        <Compile Update="Views\RequestDetailsView.axaml.cs">
+            <DependentUpon>RequestDetailsView.axaml</DependentUpon>
+            <SubType>Code</SubType>
+        </Compile>
+    </ItemGroup>
 </Project>

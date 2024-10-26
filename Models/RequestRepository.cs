@@ -8,11 +8,11 @@ public class RequestRepository : IRequestRepository
         var files = Directory.EnumerateFiles("/home/ivmazurenko/Рабочий стол");
 
         foreach (var file in files)
-            Requsts.Add(new Request
+            Requsts.Add(new HttpFile
             {
                 FullPath = file
             });
     }
 
-    public ObservableCollection<Request> Requsts { get; } = new();
+    public ObservableCollection<HttpFile> Requsts { get; } = new();
 }

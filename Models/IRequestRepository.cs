@@ -2,5 +2,5 @@ using System.Collections.ObjectModel;
 
 public interface IRequestRepository
 {
-    ObservableCollection<Request> Requsts { get; }
+    ObservableCollection<HttpFile> Requsts { get; }
 }

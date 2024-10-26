@@ -2,11 +2,11 @@ using System;
 
 namespace kitten.Models;
 
-public class SelectedRequestContext : ISelectedRequestContext
+public class SelectedHttpFileContext : ISelectedHttpFileContext
 {
-    private Request? _value;
+    private HttpFile? _value;
 
-    public Request? Value
+    public HttpFile? Value
     {
         get => _value;
         set
@@ -16,5 +16,5 @@ public class SelectedRequestContext : ISelectedRequestContext
         }
     }
 
-    public event Action<Request?>? Changed;
+    public event Action<HttpFile?>? Changed;
 }

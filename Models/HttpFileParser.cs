@@ -6,11 +6,11 @@ namespace kitten.Models;
 
 public class HttpFileParser : IHttpFileParser
 {
-    public async Task<List<HttpRequest>> ParseHttpFile(string filePath)
+    public async Task<List<Request>> ParseHttpFile(string filePath)
     {
-        var requests = new List<HttpRequest>();
+        var requests = new List<Request>();
         var lines = await File.ReadAllLinesAsync(filePath);
-        var currentRequest = new HttpRequest();
+        var currentRequest = new Request();
 
         foreach (var line in lines)
         {
@@ -19,7 +19,7 @@ public class HttpFileParser : IHttpFileParser
                 if (currentRequest.IsValid())
                 {
                     requests.Add(currentRequest);
-                    currentRequest = new HttpRequest();
+                    currentRequest = new Request();
                 }
 
                 continue;
@@ -31,7 +31,7 @@ public class HttpFileParser : IHttpFileParser
                 if (currentRequest.IsValid())
                 {
                     requests.Add(currentRequest);
-                    currentRequest = new HttpRequest();
+                    currentRequest = new Request();
                 }
 
                 var parts = line.Split(new[] { ' ' }, 3);
@@ -63,4 +63,5 @@ public class HttpFileParser : IHttpFileParser
 
 public interface IHttpFileParser
 {
+    Task<List<Request>> ParseHttpFile(string filePath);
 }

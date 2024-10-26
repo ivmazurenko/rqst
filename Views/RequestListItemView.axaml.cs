@@ -3,9 +3,9 @@ using Avalonia.Markup.Xaml;
 
 namespace kitten.Views;
 
-public partial class RequestListItemView : UserControl
+public partial class HttpFileView : UserControl
 {
-    public RequestListItemView()
+    public HttpFileView()
     {
         AvaloniaXamlLoader.Load(this);
     }
