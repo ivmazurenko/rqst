@@ -1,0 +1,37 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.5.002.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Application", "Application\Application.csproj", "{F9FFD4F2-362A-4508-A064-ED1B1BEF5AD7}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Domain", "Domain\Domain.csproj", "{52A404E2-391B-4D43-9F39-EA661E4436D9}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EntryPoint", "EntryPoint\EntryPoint.csproj", "{C36C5189-16AA-42A9-BBAD-BD53A0DAAF8D}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{F9FFD4F2-362A-4508-A064-ED1B1BEF5AD7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F9FFD4F2-362A-4508-A064-ED1B1BEF5AD7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F9FFD4F2-362A-4508-A064-ED1B1BEF5AD7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F9FFD4F2-362A-4508-A064-ED1B1BEF5AD7}.Release|Any CPU.Build.0 = Release|Any CPU
+		{52A404E2-391B-4D43-9F39-EA661E4436D9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{52A404E2-391B-4D43-9F39-EA661E4436D9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{52A404E2-391B-4D43-9F39-EA661E4436D9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{52A404E2-391B-4D43-9F39-EA661E4436D9}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C36C5189-16AA-42A9-BBAD-BD53A0DAAF8D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C36C5189-16AA-42A9-BBAD-BD53A0DAAF8D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C36C5189-16AA-42A9-BBAD-BD53A0DAAF8D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C36C5189-16AA-42A9-BBAD-BD53A0DAAF8D}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {7E7DF380-B147-4D04-859B-886DADCAD441}
+	EndGlobalSection
+EndGlobal

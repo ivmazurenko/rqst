@@ -1,0 +1,24 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:Application;assembly=Application"
+             xmlns:views="clr-namespace:EntryPoint.Views"
+             x:Class="EntryPoint.Views.RequestFileDetailsView"
+             x:DataType="vm:RequestFileDetailsViewModel">
+
+    <Design.DataContext>
+        <!-- This only sets the DataContext for the previewer in an IDE,
+             to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.fs) -->
+        <vm:RequestFileDetailsViewModel />
+    </Design.DataContext>
+
+    <ScrollViewer>
+        <ItemsControl ItemsSource="{Binding RequestDetailsViewModels}">
+            <ItemsControl.ItemTemplate>
+                <DataTemplate DataType="vm:HttpFileViewModel">
+                    <views:RequestDetailsView />
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+    </ScrollViewer>
+
+</UserControl>
