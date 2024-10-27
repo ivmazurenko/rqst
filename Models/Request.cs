@@ -15,12 +15,3 @@ public class Request
         return !string.IsNullOrEmpty(Method) && !string.IsNullOrEmpty(Url);
     }
 }
-
-public enum Method
-{
-    GET,
-    PUT,
-    POST,
-    DELETE,
-    OPTIONS
-}

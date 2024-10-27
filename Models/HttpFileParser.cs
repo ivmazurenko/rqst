@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Threading.Tasks;
 
 namespace kitten.Models;
@@ -25,8 +26,7 @@ public class HttpFileParser : IHttpFileParser
                 continue;
             }
 
-            if (line.StartsWith("GET") || line.StartsWith("POST") || line.StartsWith("PUT") ||
-                line.StartsWith("DELETE"))
+            if (SupportedHttpMethods.All.Any(m => line.StartsWith(m)))
             {
                 if (currentRequest.IsValid())
                 {
@@ -44,7 +44,6 @@ public class HttpFileParser : IHttpFileParser
             {
                 if (line.Contains(":"))
                 {
-                    // Header line
                     var headerParts = line.Split(new[] { ':' }, 2);
                     currentRequest.Headers[headerParts[0].Trim()] = headerParts[1].Trim();
                 }
