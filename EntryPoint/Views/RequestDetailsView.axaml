@@ -1,6 +1,7 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="clr-namespace:Application;assembly=Application"
+             xmlns:views="clr-namespace:EntryPoint.Views"
              x:Class="EntryPoint.Views.RequestDetailsView"
              x:DataType="vm:RequestDetailsViewModel">
 
@@ -10,9 +11,10 @@
         <vm:RequestDetailsViewModel />
     </Design.DataContext>
 
-    <Grid RowDefinitions="32, *, *">
+    <Grid RowDefinitions="32, *, *, *">
         <Button Grid.Row="0" Command="{Binding SendRequestCommand}">Send</Button>
         <TextBox Grid.Row="1" Text="{Binding Method}" AcceptsReturn="True" TextWrapping="Wrap" />
         <TextBox Grid.Row="2" Text="{Binding Url}" AcceptsReturn="True" TextWrapping="Wrap" />
+        <views:HeadersView Grid.Row="3" />
     </Grid>
 </UserControl>
