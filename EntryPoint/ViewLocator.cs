@@ -12,17 +12,15 @@ public class ViewLocator : IDataTemplate
         if (data is null)
             return null;
 
-        var name = data.GetType().FullName!.Replace("ViewModel", "View", StringComparison.Ordinal);
-        var type = Type.GetType(name);
-
-        if (type != null)
+        var control = data switch
         {
-            var control = (Control)Activator.CreateInstance(type)!;
-            control.DataContext = data;
-            return control;
-        }
+            RequestDetailsViewModel vm => new Views.RequestDetailsView(),
+            _ => throw new ArgumentOutOfRangeException(nameof(data), data, null)
+        };
+        
+        control.DataContext = data;
 
-        return new TextBlock { Text = "Not Found: " + name };
+        return control;
     }
 
     public bool Match(object? data)
