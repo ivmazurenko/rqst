@@ -7,9 +7,32 @@
     <Design.DataContext>
         <!-- This only sets the DataContext for the previewer in an IDE,
              to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.fs) -->
-        <vm:HistoryViewModel />
+        <vm:HeadersViewModel />
     </Design.DataContext>
 
-    <TextBlock Text="Headers view!" />
+    <StackPanel Orientation="Vertical">
 
+        <DataGrid ItemsSource="{Binding Collection}" AutoGenerateColumns="False">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Key" Binding="{Binding Key}" />
+                <DataGridTextColumn Header="Value" Binding="{Binding Value}" />
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <ItemsControl ItemsSource="{Binding Collection}">
+            <ItemsControl.ItemTemplate>
+                <DataTemplate DataType="vm:HeaderViewModel">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBox Text="{Binding Key}" AcceptsReturn="True" TextWrapping="Wrap" />
+                        <TextBox Text="{Binding Value}" AcceptsReturn="True" TextWrapping="Wrap" />
+                    </StackPanel>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+
+        <Button Command="{Binding AddHeaderCommand}">
+            Add Header
+        </Button>
+
+    </StackPanel>
 </UserControl>

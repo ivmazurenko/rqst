@@ -20,9 +20,12 @@ public sealed class RequestDetailsViewModel : ViewModelBase, IDisposable
     {
         Method = request.Method;
         Url = request.Url;
+        HeadersViewModel = new HeadersViewModel(request);
 
         SendRequestCommand = new AsyncRelayCommand(async () => await requestSender.Send(request));
     }
+
+    public HeadersViewModel HeadersViewModel { get; set; }
 
     public string? Method
     {

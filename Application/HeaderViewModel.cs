@@ -1,0 +1,44 @@
+using Domain;
+
+namespace Application;
+
+public class HeaderViewModel : ViewModelBase
+{
+    private readonly Header _header;
+    private string _key = "";
+    private string _value = "";
+
+#if DEBUG
+    public HeaderViewModel()
+    {
+    }
+#endif
+
+    public HeaderViewModel(Header header)
+    {
+        _header = header;
+        _key = header.Key;
+        _value = header.Value;
+    }
+
+
+    public string Key
+    {
+        get => _key;
+        set
+        {
+            if (SetProperty(ref _key, value))
+                _header.Change(_key, _value);
+        }
+    }
+
+    public string Value
+    {
+        get => _value;
+        set
+        {
+            if (SetProperty(ref _value, value))
+                _header.Change(_key, _value);
+        }
+    }
+}

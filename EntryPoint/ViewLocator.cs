@@ -2,6 +2,7 @@ using System;
 using Application;
 using Avalonia.Controls;
 using Avalonia.Controls.Templates;
+using EntryPoint.Views;
 
 namespace EntryPoint;
 
@@ -14,10 +15,10 @@ public class ViewLocator : IDataTemplate
 
         var control = data switch
         {
-            RequestDetailsViewModel vm => new Views.RequestDetailsView(),
+            RequestDetailsViewModel vm => new RequestDetailsView(),
             _ => throw new ArgumentOutOfRangeException(nameof(data), data, null)
         };
-        
+
         control.DataContext = data;
 
         return control;

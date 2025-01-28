@@ -15,6 +15,6 @@
         <Button Grid.Row="0" Command="{Binding SendRequestCommand}">Send</Button>
         <TextBox Grid.Row="1" Text="{Binding Method}" AcceptsReturn="True" TextWrapping="Wrap" />
         <TextBox Grid.Row="2" Text="{Binding Url}" AcceptsReturn="True" TextWrapping="Wrap" />
-        <views:HeadersView Grid.Row="3" />
+        <views:HeadersView Grid.Row="3" DataContext="{Binding HeadersViewModel}" />
     </Grid>
 </UserControl>

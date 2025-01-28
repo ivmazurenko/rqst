@@ -45,7 +45,10 @@ public class HttpFileParser : IHttpFileParser
                 if (line.Contains(":"))
                 {
                     var headerParts = line.Split(new[] { ':' }, 2);
-                    currentRequest.Headers[headerParts[0].Trim()] = headerParts[1].Trim();
+                    currentRequest.AddHeader(
+                        headerParts[0].Trim(),
+                        headerParts[1].Trim()
+                    );
                 }
                 else
                 {
@@ -58,9 +61,4 @@ public class HttpFileParser : IHttpFileParser
 
         return requests;
     }
-}
-
-public interface IHttpFileParser
-{
-    Task<List<Request>> ParseHttpFile(string filePath);
 }
