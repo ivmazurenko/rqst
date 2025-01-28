@@ -25,6 +25,9 @@
                     <StackPanel Orientation="Horizontal">
                         <TextBox Text="{Binding Key}" AcceptsReturn="True" TextWrapping="Wrap" />
                         <TextBox Text="{Binding Value}" AcceptsReturn="True" TextWrapping="Wrap" />
+                        <Button Command="{Binding RemoveCommand}">
+                            Remove
+                        </Button>
                     </StackPanel>
                 </DataTemplate>
             </ItemsControl.ItemTemplate>

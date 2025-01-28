@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 
 namespace Domain;
@@ -15,11 +16,21 @@ public class Request
         return !string.IsNullOrEmpty(Method) && !string.IsNullOrEmpty(Url);
     }
 
-    public Header AddHeader(string key, string value)
+    public void AddHeader(string key, string value)
     {
-        var requestHeader = new Header { Key = key, Value = value };
+        var requestHeader = new Header { Key = key, Value = value, Request = this };
         Headers.Add(requestHeader);
 
-        return requestHeader;
+        HeadersCountChanged?.Invoke();
+    }
+
+    public event Action? HeadersCountChanged;
+
+    public void RemoveHeader(Header header)
+    {
+        if (Headers.Contains(header))
+            Headers.Remove(header);
+
+        HeadersCountChanged?.Invoke();
     }
 }

@@ -43,5 +43,6 @@ public sealed class RequestDetailsViewModel : ViewModelBase, IDisposable
 
     public void Dispose()
     {
+        HeadersViewModel.Dispose();
     }
 }
