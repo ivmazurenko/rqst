@@ -10,6 +10,7 @@ public static class ServiceCollectionExtensions
     {
         collection
             .AddSingleton<IWorkingDirectoryRepository, WorkingDirectoryRepository>()
+            .AddSingleton(typeof(MementoService<>))
             .AddSingleton<ISelectedHttpFileContext, SelectedHttpFileContext>()
             .AddSingleton<MainWindowViewModel>()
             .AddSingleton<RequestFileDetailsViewModel>()

@@ -25,7 +25,7 @@ public class MainWindowViewModel : ViewModelBase
         OpenFolderCommand = new AsyncRelayCommand(async () =>
         {
             var path = await openFolderService.OpenFolderAsync();
-            workingDirectoryRepository.SetWorkingDirectory(path);
+            await workingDirectoryRepository.SetWorkingDirectory(path);
         });
     }
 

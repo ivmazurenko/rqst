@@ -1,32 +1,41 @@
 using System;
 using System.Collections.ObjectModel;
 using System.IO;
+using System.Threading.Tasks;
 
 namespace Domain;
 
 public class WorkingDirectoryRepository : IWorkingDirectoryRepository
 {
-    private string _workingDirectoryPath;
+    private readonly MementoService<WorkingDirectoryRepositoryMemento> _mementoService;
 
-    public WorkingDirectoryRepository()
+    public WorkingDirectoryRepository(MementoService<WorkingDirectoryRepositoryMemento> mementoService)
     {
-        LoadHttpFilesIfNeed();
+        _mementoService = mementoService;
+
+        Task.Run(async () =>
+        {
+            var memento = await _mementoService.Get();
+            LoadHttpFilesIfNeed(memento.Path);
+        });
     }
 
-    public void SetWorkingDirectory(string path)
+    public async Task SetWorkingDirectory(string path)
     {
         if (Directory.Exists(path) == false) throw new InvalidOperationException("Directory does not exist");
-        _workingDirectoryPath = path;
-        LoadHttpFilesIfNeed();
+
+        await _mementoService.Change(x => x.Path = path);
+
+        LoadHttpFilesIfNeed(path);
     }
 
     public ObservableCollection<HttpFile> HttpFiles { get; } = new();
 
-    private void LoadHttpFilesIfNeed()
+    private void LoadHttpFilesIfNeed(string? mementoPath)
     {
-        if (Directory.Exists(_workingDirectoryPath))
+        if (Directory.Exists(mementoPath))
         {
-            var files = Directory.EnumerateFiles(_workingDirectoryPath);
+            var files = Directory.EnumerateFiles(mementoPath);
 
             foreach (var file in files)
                 HttpFiles.Add(new HttpFile
