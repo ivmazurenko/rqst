@@ -31,29 +31,23 @@ public class HeadersViewModel : ViewModelBase
         request.HeadersCountChanged += OnHeadersCountChanged;
     }
 
+    public ObservableCollection<HeaderViewModel> Collection { get; set; }
+    public AsyncRelayCommand AddHeaderCommand { get; }
+
     private void ReinitCollection()
     {
         var viewModels = _request.Headers.Select(header => new HeaderViewModel(header));
 
-        foreach (var viewModel in Collection)
-        {
-            viewModel.Dispose();
-        }
+        foreach (var viewModel in Collection) viewModel.Dispose();
 
         Collection.Clear();
-        foreach (var viewModel in viewModels)
-        {
-            Collection.Add(viewModel);
-        }
+        foreach (var viewModel in viewModels) Collection.Add(viewModel);
     }
 
     private void OnHeadersCountChanged()
     {
         ReinitCollection();
     }
-
-    public ObservableCollection<HeaderViewModel> Collection { get; set; }
-    public AsyncRelayCommand AddHeaderCommand { get; }
 
     public void Dispose()
     {

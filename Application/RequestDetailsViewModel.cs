@@ -21,6 +21,7 @@ public sealed class RequestDetailsViewModel : ViewModelBase, IDisposable
         Method = request.Method;
         Url = request.Url;
         HeadersViewModel = new HeadersViewModel(request);
+        Body = new BodyViewModel(request);
 
         SendRequestCommand = new AsyncRelayCommand(async () => await requestSender.Send(request));
     }
@@ -38,6 +39,8 @@ public sealed class RequestDetailsViewModel : ViewModelBase, IDisposable
         get => _url;
         set => SetProperty(ref _url, value);
     }
+
+    public BodyViewModel Body { get; set; }
 
     public IRelayCommand SendRequestCommand { get; }
 

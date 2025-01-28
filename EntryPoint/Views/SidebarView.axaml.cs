@@ -1,6 +1,5 @@
 using Application;
 using Avalonia.Controls;
-using Avalonia.Markup.Xaml;
 
 namespace EntryPoint.Views;
 
@@ -8,7 +7,7 @@ public partial class SidebarView : UserControl
 {
     public SidebarView()
     {
-        AvaloniaXamlLoader.Load(this);
+        InitializeComponent();
     }
 
     private void OnRequestItemSelected(object sender, SelectionChangedEventArgs e)

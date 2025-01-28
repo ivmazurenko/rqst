@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Text.Json;
 using System.Threading.Tasks;
 
 namespace Domain;
@@ -15,7 +16,7 @@ public class MementoService<T>
         {
             var text = await File.ReadAllTextAsync(path);
 
-            var obj = System.Text.Json.JsonSerializer.Deserialize<T>(text);
+            var obj = JsonSerializer.Deserialize<T>(text);
             if (obj != null)
                 return obj;
         }
@@ -37,12 +38,9 @@ public class MementoService<T>
 
         var path = GetDefaultMementoFilePath();
         var directory = Path.GetDirectoryName(path);
-        if (!string.IsNullOrEmpty(directory) && !Directory.Exists(directory))
-        {
-            Directory.CreateDirectory(directory);
-        }
+        if (!string.IsNullOrEmpty(directory) && !Directory.Exists(directory)) Directory.CreateDirectory(directory);
 
-        var serializedValue = System.Text.Json.JsonSerializer.Serialize(obj);
+        var serializedValue = JsonSerializer.Serialize(obj);
 
         await File.WriteAllTextAsync(path, serializedValue);
     }
