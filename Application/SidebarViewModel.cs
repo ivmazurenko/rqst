@@ -25,8 +25,8 @@ public class SidebarViewModel : ViewModelBase
         _httpFileViewModelFactory = httpFileViewModelFactory;
         _workingDirectoryRepository.HttpFiles.CollectionChanged += OnRequestsCollectionChanged; // todo unsubscribes
 
-        foreach (var request in _workingDirectoryRepository.HttpFiles)
-            RequestListItems.Add(_httpFileViewModelFactory.Create(request));
+        foreach (var httpFile in _workingDirectoryRepository.HttpFiles)
+            RequestListItems.Add(_httpFileViewModelFactory.Create(httpFile));
     }
 
     public ObservableCollection<HttpFileViewModel> RequestListItems { get; } = new();
@@ -35,17 +35,17 @@ public class SidebarViewModel : ViewModelBase
     {
         if (e.NewItems != null)
         {
-            foreach (HttpFile request in e.NewItems)
+            foreach (HttpFile httpFile in e.NewItems)
             {
-                RequestListItems.Add(_httpFileViewModelFactory.Create(request));
+                RequestListItems.Add(_httpFileViewModelFactory.Create(httpFile));
             }
         }
 
         if (e.OldItems != null)
         {
-            foreach (HttpFile request in e.OldItems)
+            foreach (HttpFile httpFile in e.OldItems)
             {
-                var itemToRemove = RequestListItems.FirstOrDefault(item => item.Title == request.FullPath);
+                var itemToRemove = RequestListItems.FirstOrDefault(item => item.Title == httpFile.FullPath);
                 if (itemToRemove != null)
                 {
                     RequestListItems.Remove(itemToRemove);
