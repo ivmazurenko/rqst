@@ -15,19 +15,22 @@
     </Design.DataContext>
 
     <DockPanel>
-        <Menu DockPanel.Dock="Top">
-            <MenuItem Header="_File">
-                <MenuItem Header="_Open Folder..." Command="{Binding OpenFolderCommand }" />
-                <Separator />
-                <MenuItem Header="_Exit" />
-            </MenuItem>
-        </Menu>
-        <Grid ColumnDefinitions="350, 4, *, 4, 500">
-            <views:RequestFileSelectorView Grid.Column="0" DataContext="{Binding RequestFileSelectorViewModel}" />
+        <DockPanel DockPanel.Dock="Top">
+            <Menu DockPanel.Dock="Left">
+                <MenuItem Header="_File">
+                    <MenuItem Header="_Open Folder..." Command="{Binding OpenFolderCommand }" />
+                    <Separator />
+                    <MenuItem Header="_Exit" />
+                </MenuItem>
+            </Menu>
+            <views:RequestFileSelectorView DockPanel.Dock="Right"
+                                           DataContext="{Binding RequestFileSelectorViewModel}" />
+        </DockPanel>
+
+        <Grid ColumnDefinitions="*, 4, 500">
+            <views:RequestFileDetailsView Grid.Column="0" DataContext="{Binding RequestFileDetailsViewModel}" />
             <GridSplitter Grid.Column="1" Background="White" ResizeDirection="Columns" />
-            <views:RequestFileDetailsView Grid.Column="2" DataContext="{Binding RequestFileDetailsViewModel}" />
-            <GridSplitter Grid.Column="3" Background="White" ResizeDirection="Columns" />
-            <views:HistoryView Grid.Column="4" DataContext="{Binding HistoryViewModel}" />
+            <views:HistoryView Grid.Column="2" DataContext="{Binding HistoryViewModel}" />
         </Grid>
     </DockPanel>
 
