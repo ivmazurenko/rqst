@@ -1,6 +1,7 @@
 using System;
 using CommunityToolkit.Mvvm.Input;
 using Domain;
+using static Domain.Guard;
 
 namespace Application;
 
@@ -24,6 +25,7 @@ public sealed class RequestDetailsViewModel : ViewModelBase, IDisposable
         Body = new BodyViewModel(request);
 
         SendRequestCommand = new AsyncRelayCommand(async () => await requestSender.Send(request));
+        EnsureUiThread();
     }
 
     public HeadersViewModel HeadersViewModel { get; set; }

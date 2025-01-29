@@ -21,6 +21,7 @@ public static class ServiceCollectionExtensions
             .AddSingleton<HistoryViewModel>()
             .AddSingleton<IRequestSender, RequestSender>()
             .AddTransient<IOpenFolderService, OpenFolderService>()
+            .AddSingleton<IThreadDispatcher, ThreadDispatcher>()
             .AddSingleton<SidebarViewModel>();
     }
 }

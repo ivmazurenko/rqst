@@ -8,16 +8,21 @@ namespace Domain;
 public class WorkingDirectoryRepository : IWorkingDirectoryRepository
 {
     private readonly MementoService<WorkingDirectoryRepositoryMemento> _mementoService;
+    private readonly IThreadDispatcher _threadDispatcher;
 
-    public WorkingDirectoryRepository(MementoService<WorkingDirectoryRepositoryMemento> mementoService)
+    public WorkingDirectoryRepository(MementoService<WorkingDirectoryRepositoryMemento> mementoService,
+        IThreadDispatcher threadDispatcher)
     {
         _mementoService = mementoService;
+        _threadDispatcher = threadDispatcher;
 
-        Task.Run(async () =>
-        {
-            var memento = await _mementoService.Get();
-            LoadHttpFilesIfNeed(memento.Path);
-        });
+        _ = InitializeAsync();
+    }
+
+    private async Task InitializeAsync()
+    {
+        var memento = await _mementoService.Get();
+        _threadDispatcher.PostUi(() => LoadHttpFilesIfNeed(memento.Path));
     }
 
     public async Task SetWorkingDirectory(string path)
@@ -37,11 +42,12 @@ public class WorkingDirectoryRepository : IWorkingDirectoryRepository
         {
             var files = Directory.EnumerateFiles(mementoPath);
 
-            foreach (var file in files)
-                HttpFiles.Add(new HttpFile
-                {
-                    FullPath = file
-                });
+            _threadDispatcher.PostUi(() =>
+            {
+                HttpFiles.Clear();
+                foreach (var file in files)
+                    HttpFiles.Add(new HttpFile { FullPath = file });
+            });
         }
     }
 }
