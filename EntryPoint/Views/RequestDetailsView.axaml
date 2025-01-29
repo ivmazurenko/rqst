@@ -2,18 +2,19 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="clr-namespace:Application;assembly=Application"
              xmlns:views="clr-namespace:EntryPoint.Views"
+             xmlns:domain="clr-namespace:Domain;assembly=Domain"
              x:Class="EntryPoint.Views.RequestDetailsView"
              x:DataType="vm:RequestDetailsViewModel">
 
     <Design.DataContext>
-        <!-- This only sets the DataContext for the previewer in an IDE,
-             to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.fs) -->
         <vm:RequestDetailsViewModel />
     </Design.DataContext>
 
     <Grid RowDefinitions="*, *, *">
         <StackPanel Grid.Row="0" Orientation="Horizontal">
-            <TextBox Text="{Binding Method}" TextWrapping="Wrap" />
+            <ComboBox SelectedItem="{Binding Method}"
+                      ItemsSource="{x:Static domain:SupportedHttpMethods.All}" />
+
             <TextBox Text="{Binding Url}" TextWrapping="Wrap" />
             <Button Command="{Binding SendRequestCommand}">Send</Button>
         </StackPanel>
