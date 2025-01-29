@@ -9,15 +9,12 @@
         <vm:SidebarViewModel />
     </Design.DataContext>
 
-    <ScrollViewer>
-        <ListBox ItemsSource="{Binding RequestListItems}" SelectionChanged="OnRequestItemSelected">
-            <ListBox.ItemTemplate>
-                <DataTemplate DataType="vm:HttpFileViewModel">
-                    <views:HttpFileView />
-                </DataTemplate>
-            </ListBox.ItemTemplate>
-        </ListBox>
-
-    </ScrollViewer>
-
+    <ComboBox ItemsSource="{Binding RequestListItems}" SelectionChanged="OnRequestItemSelected"
+              SelectedIndex="0">
+        <ComboBox.ItemTemplate>
+            <DataTemplate DataType="vm:HttpFileViewModel">
+                <views:HttpFileView />
+            </DataTemplate>
+        </ComboBox.ItemTemplate>
+    </ComboBox>
 </UserControl>

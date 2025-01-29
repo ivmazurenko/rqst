@@ -1,5 +1,6 @@
 using Application;
 using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
 
 namespace EntryPoint.Views;
 
@@ -12,6 +13,7 @@ public partial class SidebarView : UserControl
 
     private void OnRequestItemSelected(object sender, SelectionChangedEventArgs e)
     {
-        if (sender is ListBox listBox && listBox.SelectedItem is ISelect selectedItem) selectedItem.Select();
+        if (sender is SelectingItemsControl listBox && listBox.SelectedItem is ISelect selectedItem)
+            selectedItem.Select();
     }
 }
