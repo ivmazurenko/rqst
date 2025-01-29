@@ -10,8 +10,8 @@ public sealed class RequestFileDetailsViewModel : ViewModelBase, IDisposable
 {
     private readonly IHttpFileParser _httpFileParser;
     private readonly RequestDetailsViewModelFactory _requestDetailsViewModelFactory;
-    private readonly IThreadDispatcher _threadDispatcher;
     private readonly ISelectedHttpFileContext _selectedHttpFileContext;
+    private readonly IThreadDispatcher _threadDispatcher;
 
 #if DEBUG
     public RequestFileDetailsViewModel()
@@ -53,10 +53,7 @@ public sealed class RequestFileDetailsViewModel : ViewModelBase, IDisposable
 
             _threadDispatcher.PostUi(() =>
             {
-                foreach (var requestDetailsViewModel in RequestDetailsViewModels)
-                {
-                    requestDetailsViewModel.Dispose();
-                }
+                foreach (var requestDetailsViewModel in RequestDetailsViewModels) requestDetailsViewModel.Dispose();
 
                 RequestDetailsViewModels.Clear();
 

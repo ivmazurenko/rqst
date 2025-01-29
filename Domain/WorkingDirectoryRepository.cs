@@ -19,12 +19,6 @@ public class WorkingDirectoryRepository : IWorkingDirectoryRepository
         _ = InitializeAsync();
     }
 
-    private async Task InitializeAsync()
-    {
-        var memento = await _mementoService.Get();
-        _threadDispatcher.PostUi(() => LoadHttpFilesIfNeed(memento.Path));
-    }
-
     public async Task SetWorkingDirectory(string path)
     {
         if (Directory.Exists(path) == false) throw new InvalidOperationException("Directory does not exist");
@@ -35,6 +29,12 @@ public class WorkingDirectoryRepository : IWorkingDirectoryRepository
     }
 
     public ObservableCollection<HttpFile> HttpFiles { get; } = new();
+
+    private async Task InitializeAsync()
+    {
+        var memento = await _mementoService.Get();
+        _threadDispatcher.PostUi(() => LoadHttpFilesIfNeed(memento.Path));
+    }
 
     private void LoadHttpFilesIfNeed(string? mementoPath)
     {

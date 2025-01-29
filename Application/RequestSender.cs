@@ -1,4 +1,5 @@
 using System;
+using System.Diagnostics;
 using System.Linq;
 using System.Net.Http;
 using System.Threading.Tasks;
@@ -24,16 +25,30 @@ public class RequestSender(IHistoryRepository historyRepository) : IRequestSende
             _ => throw new NotImplementedException()
         };
 
+
         var httpRequest = new HttpRequestMessage(httpMethod, request.Url);
 
         foreach (var header in request.Headers.Where(k => string.IsNullOrEmpty(k.Key) == false))
             httpRequest.Headers.Add(header.Key, header.Value);
 
-        var requestResult = await httpClient.SendAsync(httpRequest);
+        var stopwatch = new Stopwatch();
+        stopwatch.Start();
 
-        var content = await requestResult.Content.ReadAsStringAsync();
+        var httpResponseMessage = await httpClient.SendAsync(httpRequest);
 
-        historyRepository.Raise(new RequestResult { Body = content });
+        var duration = stopwatch.Elapsed;
+
+        var content = await httpResponseMessage.Content.ReadAsStringAsync();
+
+        var headers = httpResponseMessage.Headers.ToList();
+
+        historyRepository.Raise(new RequestResult
+        {
+            Body = content,
+            Duration = duration,
+            StatusCode = httpResponseMessage.StatusCode,
+            Headers = headers
+        });
 
         return true;
     }

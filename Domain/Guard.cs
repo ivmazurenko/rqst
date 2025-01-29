@@ -17,10 +17,8 @@ public static class Guard
 #if DEBUG
         var currentThreadManagedThreadId = Thread.CurrentThread.ManagedThreadId;
         if (currentThreadManagedThreadId != _uiThreadId)
-        {
             throw new InvalidOperationException(
                 $"This code must be invoked in UI thread ({_uiThreadId}), but invoked in other thread ({currentThreadManagedThreadId})");
-        }
 #endif
     }
 }

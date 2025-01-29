@@ -34,23 +34,14 @@ public class RequestFileSelectorViewModel : ViewModelBase
     private void OnRequestsCollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)
     {
         if (e.NewItems != null)
-        {
             foreach (HttpFile httpFile in e.NewItems)
-            {
                 RequestListItems.Add(_httpFileViewModelFactory.Create(httpFile));
-            }
-        }
 
         if (e.OldItems != null)
-        {
             foreach (HttpFile httpFile in e.OldItems)
             {
                 var itemToRemove = RequestListItems.FirstOrDefault(item => item.Title == httpFile.FullPath);
-                if (itemToRemove != null)
-                {
-                    RequestListItems.Remove(itemToRemove);
-                }
+                if (itemToRemove != null) RequestListItems.Remove(itemToRemove);
             }
-        }
     }
 }

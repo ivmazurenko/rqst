@@ -8,6 +8,29 @@
         <vm:HistoryViewModel />
     </Design.DataContext>
 
-    <TextBlock Text="{Binding Text}" />
+    <DockPanel>
+        <StackPanel>
+            <TextBlock Text="Duration:" FontWeight="Bold" />
+            <TextBlock Text="{Binding Duration}" />
 
+            <TextBlock Text="Status:" FontWeight="Bold" />
+            <TextBlock Text="{Binding Status}" />
+
+            <TextBlock Text="Body:" FontWeight="Bold" />
+            <TextBlock Text="{Binding Text}" TextWrapping="Wrap" MaxHeight="200" />
+
+            <TextBlock Text="Headers:" FontWeight="Bold" />
+            <ItemsControl ItemsSource="{Binding Headers}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="{Binding Key}" FontWeight="Bold" />
+                            <TextBlock Text=": " />
+                            <TextBlock Text="{Binding Value}" />
+                        </StackPanel>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+    </DockPanel>
 </UserControl>
