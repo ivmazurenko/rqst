@@ -11,14 +11,6 @@
     </Design.DataContext>
 
     <StackPanel Orientation="Vertical">
-
-        <DataGrid ItemsSource="{Binding Collection}" AutoGenerateColumns="False">
-            <DataGrid.Columns>
-                <DataGridTextColumn Header="Key" Binding="{Binding Key}" />
-                <DataGridTextColumn Header="Value" Binding="{Binding Value}" />
-            </DataGrid.Columns>
-        </DataGrid>
-
         <ItemsControl ItemsSource="{Binding Collection}">
             <ItemsControl.ItemTemplate>
                 <DataTemplate DataType="vm:HeaderViewModel">
