@@ -5,20 +5,20 @@ using Domain;
 
 namespace Application;
 
-public class SidebarViewModel : ViewModelBase
+public class RequestFileSelectorViewModel : ViewModelBase
 {
     private readonly HttpFileViewModelFactory _httpFileViewModelFactory;
     private readonly IWorkingDirectoryRepository _workingDirectoryRepository;
 
     #region DEBUG
 
-    public SidebarViewModel()
+    public RequestFileSelectorViewModel()
     {
     }
 
     #endregion
 
-    public SidebarViewModel(IWorkingDirectoryRepository workingDirectoryRepository,
+    public RequestFileSelectorViewModel(IWorkingDirectoryRepository workingDirectoryRepository,
         HttpFileViewModelFactory httpFileViewModelFactory)
     {
         _workingDirectoryRepository = workingDirectoryRepository;

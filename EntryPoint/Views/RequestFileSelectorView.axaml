@@ -2,11 +2,11 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="clr-namespace:Application;assembly=Application"
              xmlns:views="clr-namespace:EntryPoint.Views"
-             x:Class="EntryPoint.Views.SidebarView"
-             x:DataType="vm:SidebarViewModel">
+             x:Class="EntryPoint.Views.RequestFileSelectorView"
+             x:DataType="vm:RequestFileSelectorViewModel">
 
     <Design.DataContext>
-        <vm:SidebarViewModel />
+        <vm:RequestFileSelectorViewModel />
     </Design.DataContext>
 
     <ComboBox ItemsSource="{Binding RequestListItems}" SelectionChanged="OnRequestItemSelected"

@@ -14,11 +14,11 @@ public class MainWindowViewModel : ViewModelBase
     public MainWindowViewModel(
         IOpenFolderService openFolderService,
         IWorkingDirectoryRepository workingDirectoryRepository,
-        SidebarViewModel sidebarViewModel,
+        RequestFileSelectorViewModel requestFileSelectorViewModel,
         RequestFileDetailsViewModel requestFileDetailsViewModel,
         HistoryViewModel historyViewModel)
     {
-        SidebarViewModel = sidebarViewModel;
+        RequestFileSelectorViewModel = requestFileSelectorViewModel;
         RequestFileDetailsViewModel = requestFileDetailsViewModel;
         HistoryViewModel = historyViewModel;
 
@@ -30,7 +30,7 @@ public class MainWindowViewModel : ViewModelBase
     }
 
     public AsyncRelayCommand OpenFolderCommand { get; set; }
-    public SidebarViewModel SidebarViewModel { get; set; }
+    public RequestFileSelectorViewModel RequestFileSelectorViewModel { get; set; }
     public RequestFileDetailsViewModel RequestFileDetailsViewModel { get; set; }
     public HistoryViewModel HistoryViewModel { get; set; }
 }

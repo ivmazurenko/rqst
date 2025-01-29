@@ -23,7 +23,7 @@
             </MenuItem>
         </Menu>
         <Grid ColumnDefinitions="350, 4, *, 4, 500">
-            <views:SidebarView Grid.Column="0" DataContext="{Binding SidebarViewModel}" />
+            <views:RequestFileSelectorView Grid.Column="0" DataContext="{Binding RequestFileSelectorViewModel}" />
             <GridSplitter Grid.Column="1" Background="White" ResizeDirection="Columns" />
             <views:RequestFileDetailsView Grid.Column="2" DataContext="{Binding RequestFileDetailsViewModel}" />
             <GridSplitter Grid.Column="3" Background="White" ResizeDirection="Columns" />

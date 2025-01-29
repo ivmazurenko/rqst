@@ -4,16 +4,16 @@ using Avalonia.Controls.Primitives;
 
 namespace EntryPoint.Views;
 
-public partial class SidebarView : UserControl
+public partial class RequestFileSelectorView : UserControl
 {
-    public SidebarView()
+    public RequestFileSelectorView()
     {
         InitializeComponent();
     }
 
     private void OnRequestItemSelected(object sender, SelectionChangedEventArgs e)
     {
-        if (sender is SelectingItemsControl listBox && listBox.SelectedItem is ISelect selectedItem)
+        if (sender is SelectingItemsControl { SelectedItem: ISelect selectedItem })
             selectedItem.Select();
     }
 }
