@@ -11,11 +11,14 @@
         <vm:RequestDetailsViewModel />
     </Design.DataContext>
 
-    <Grid RowDefinitions="32, *, *, *, *">
-        <Button Grid.Row="0" Command="{Binding SendRequestCommand}">Send</Button>
-        <TextBox Grid.Row="1" Text="{Binding Method}" TextWrapping="Wrap" />
-        <TextBox Grid.Row="2" Text="{Binding Url}" TextWrapping="Wrap" />
-        <views:HeadersView Grid.Row="3" DataContext="{Binding HeadersViewModel}" />
-        <views:BodyView Grid.Row="4" DataContext="{Binding Body}" />
+    <Grid RowDefinitions="*, *, *">
+        <StackPanel Grid.Row="0" Orientation="Horizontal">
+            <TextBox Text="{Binding Method}" TextWrapping="Wrap" />
+            <TextBox Text="{Binding Url}" TextWrapping="Wrap" />
+            <Button Command="{Binding SendRequestCommand}">Send</Button>
+        </StackPanel>
+
+        <views:HeadersView Grid.Row="1" DataContext="{Binding HeadersViewModel}" />
+        <views:BodyView Grid.Row="2" DataContext="{Binding Body}" />
     </Grid>
 </UserControl>
